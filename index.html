@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>Cium pakai hidung</title>
+<meta name="claude:search" content="An interactive Hari Ibu (Mother's Day) gift page in Indonesian. Slide or tap a cartoon child's nose onto a mother's cheek; each nose kiss opens the next family photo while the child grows and the scenery, clothes and little sounds change to match the photo. It ends with a thank-you letter with a voice recording to play, and an empty frame for a new photo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700&family=Nunito:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#8f1537;--ink:#fff3e2;--hj:#f3e6cf;--hd:#d9c6a4;--sh:#2f6fb0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;transition:background .6s,color .3s}
+h1,h2,.date{font-family:Grandstander,Nunito,cursive;line-height:1.08;margin:0;font-weight:700}
+button,label.btn{font:700 16px Nunito,system-ui,sans-serif;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#stage{height:100vh;height:100dvh;min-height:540px;display:flex;flex-direction:column;overflow:hidden}
+#bar{display:flex;justify-content:space-between;align-items:center;padding:8px 16px 0;min-height:52px}
+#bar button{background:none;border:0;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:4px}
+#view{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:4px 20px 8px;text-align:center}
+#cover h1{font-size:clamp(46px,13vw,88px)}
+#cover p{margin:14px 0 0;font-size:20px}
+#shot{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+#shot img{max-width:min(100%,760px);max-height:100%;border:8px solid #fff;border-radius:3px;box-shadow:0 5px 0 #0003;animation:drop .5s cubic-bezier(.2,1.3,.4,1)}
+@keyframes drop{from{transform:translateY(40px) rotate(5deg) scale(.9);opacity:0}}
+.date{font-size:23px}#txt{margin:2px 0 0}
+#scene{flex:none;display:block;width:100%;height:37%;padding:0;border:0;background:none;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#scene:focus-visible{outline-offset:-6px}
+#scene svg{display:block;width:100%;height:100%;pointer-events:none}
+#bar .snd{display:grid;place-items:center;width:44px;padding:0}.snd.off .on{display:none}.snd:not(.off) .x{display:none}
+#scene svg{overflow:visible}#back0{animation:fade .5s}@keyframes fade{from{opacity:0}}
+#kid.bobo .open{display:none}#kid.bobo .shut{display:inline}
+#hint{position:relative;z-index:1;height:26px;font-weight:700;text-align:center;font-size:16px}
+.hj{fill:var(--hj);transition:fill .5s}.hd{fill:var(--hd);transition:fill .5s}.sh{fill:var(--sh);transition:fill .5s}
+.shut,.kiss .open{display:none}.kiss .shut{display:inline}
+#blush{opacity:.45;transition:opacity .3s}.kiss #blush{opacity:1}
+#pop path{opacity:0}.kiss #pop path{animation:up .8s ease-out both}.kiss #pop path:nth-child(2){animation-delay:.1s}.kiss #pop path:nth-child(3){animation-delay:.18s}
+@keyframes up{0%{opacity:0;transform:translateY(14px)}30%{opacity:1}100%{opacity:0;transform:translateY(-46px)}}
+.nudge #kidin{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(-16px)}}
+</style>
+<main id="stage">
+ <div id="bar"><button id="back" hidden>Kembali</button><span id="count">Selamat Hari Ibu</span><button id="snd" class="snd" aria-label="Matikan suara"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v6h4l6 5V5l-6 5Z"/><path class="on" d="M18 9q3 4 0 8M21 6q5 7 0 14"/><path class="x" d="M18 10l5 6M23 10l-5 6"/></svg></button><button id="skip">Buka surat</button></div>
+ <div id="view">
+  <div id="cover"><h1>Cium pakai hidung</h1><p>Untuk Bunda, dari Nara</p></div>
+  <div id="shot" hidden></div>
+  <div id="words" aria-live="polite" hidden><div class="date" id="date"></div><p id="txt"></p></div>
+ </div>
+ <div id="hint">Geser hidung Nara ke pipi Bunda</div>
+ <button id="scene" class="nudge" aria-label="Cium pipi Bunda pakai hidung">
+ <svg viewBox="0 0 400 270" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <defs><clipPath id="hc"><path d="M130 14C58 14 36 78 42 146 45 194 4 214-10 280H272C258 220 212 196 217 146 223 78 202 14 130 14Z"/></clipPath><clipPath id="kc"><path d="M44 44C16 58 4 96 0 150V420H190V150C186 90 150 52 100 44Z"/></clipPath></defs>
+  <g id="back0"></g>
+  <path class="hj" d="M130 14C58 14 36 78 42 146 45 194 4 214-10 280H272C258 220 212 196 217 146 223 78 202 14 130 14Z"/>
+  <g clip-path="url(#hc)"><path class="hd" d="M20 280C44 236 60 214 66 176 92 226 160 232 204 178 200 226 158 252 96 254 70 256 50 266 44 280Z"/><path class="hd" d="M30 10H70C44 60 46 130 62 180L30 190Z"/></g>
+  <g id="pat" clip-path="url(#hc)"></g>
+  <ellipse id="inn" cx="136" cy="126" rx="63" ry="72"/>
+  <ellipse cx="136" cy="131" rx="59" ry="66" fill="#d99b6c"/>
+  <path d="M80 112C90 68 182 68 192 112 172 90 100 90 80 112Z" fill="#bd7c51"/><g id="cap"></g>
+  <g fill="none" stroke="#4a2a20" stroke-width="4" stroke-linecap="round"><path d="M98 104q12-8 24-2M150 102q12-6 24 2"/><path class="shut" d="M100 126q10 9 21 0M151 126q10 9 21 0"/><path id="bm" d="M116 166q20 20 42 0"/><path d="M137 134q-6 12 3 13" stroke-width="3"/></g>
+  <g class="open" fill="#2b1a18"><circle cx="111" cy="123" r="5.5"/><circle cx="162" cy="123" r="5.5"/></g>
+  <g id="mg" fill="none" stroke="#33202b" stroke-width="4"><rect x="91" y="109" width="40" height="30" rx="12"/><rect x="143" y="109" width="40" height="30" rx="12"/><path d="M131 121q6-5 12 0"/></g>
+  <g id="bx"></g><circle cx="98" cy="152" r="12" fill="#e8705f" opacity=".45"/><circle id="blush" cx="178" cy="152" r="14" fill="#e8584f"/>
+  <g id="kid"><g id="kidin"><g id="kb"></g>
+   <path class="sh" d="M44 44C16 58 4 96 0 150V420H190V150C186 90 150 52 100 44Z"/>
+   <g id="ks" clip-path="url(#kc)"></g><path d="M46 26H98V56Q72 72 46 54Z" fill="#b87349"/>
+   <path d="M18-26C20-62 52-78 82-72 118-66 128-34 120-2 112 32 78 46 44 42 26 40 18 32 19 20 20 14 16 13 10 12 0 11-3 3 1-4 7-10 15-14 18-26Z" fill="#cd8c5e"/>
+   <path d="M24-44C26-82 60-98 94-86 130-74 138-34 122 4 116 16 108 18 104 8 102-10 98-24 88-34 66-34 44-38 24-44Z" fill="#241a1c"/>
+   <ellipse cx="92" cy="0" rx="12" ry="16" fill="#cd8c5e"/><path d="M88-6q9 4 4 14" fill="none" stroke="#a9653e" stroke-width="3" stroke-linecap="round"/>
+   <circle class="open" cx="35" cy="-15" r="5.5" fill="#24161a"/><path class="shut" d="M27-14q8 8 17 0" fill="none" stroke="#24161a" stroke-width="4" stroke-linecap="round"/>
+   <g id="kg" fill="none" stroke="#1d2338" stroke-width="4"><rect x="20" y="-29" width="32" height="28" rx="11"/><path d="M52-17L86-10"/></g>
+   <path id="km" d="M24 26q8 7 17 1" fill="none" stroke="#7d3e2b" stroke-width="4" stroke-linecap="round"/><circle cx="52" cy="12" r="10" fill="#e8705f" opacity=".5"/><g id="kx"></g>
+  </g></g>
+  <g id="front"></g>
+  <g id="pop" fill="#ff5f6d" stroke="#fff" stroke-width="2.5"><path d="M196 92c-8-14-26-2-14 10l14 12 14-12c12-12-6-24-14-10Z"/><path d="M228 66c-6-10-19-2-10 7l10 9 10-9c9-9-4-17-10-7Z"/><path d="M170 60c-5-9-16-1-9 6l9 8 9-8c7-7-4-15-9-6Z"/></g>
+ </svg></button>
+</main>
+<style>
+#end{background:#8f1537;color:#fff3e2}
+#letter{max-width:620px;margin:auto;padding:56px 24px 48px;font-size:19px}
+#letter h2{font-size:44px;margin-bottom:22px}#letter p{margin:0 0 18px}
+#letter .big{font:700 30px/1.2 Grandstander,cursive;margin:30px 0 10px}
+#voice{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;margin:0 0 30px;padding:10px 20px 10px 12px;border:0;border-radius:34px;background:#f3c56b;color:#3b1420;text-align:left}
+#voice svg{flex:none}#voice .pau,#voice.on .pla{display:none}#voice.on .pau{display:inline}
+#voice>span{flex:1}#vt{display:flex;justify-content:space-between;gap:10px;font-size:17px}
+#vb{display:block;height:6px;margin-top:6px;border-radius:3px;background:#3b142033;overflow:hidden}#vb i{display:block;height:100%;width:0;background:#8f1537}
+#letter p{transition:opacity .4s}#letter.read p:not(.now){opacity:.5}
+#next{background:#f3c56b;color:#3b1420;padding:52px 20px;text-align:center}
+#next h2{font-size:36px}#next p{max-width:460px;margin:12px auto 24px}
+#frame{width:min(100%,360px);min-height:300px;margin:0 auto 20px;background:#fff;padding:12px 12px 44px;transform:rotate(-2deg);box-shadow:0 6px 0 #0002;display:flex}
+#frame div{flex:1;border:3px dashed #c08a2b;display:grid;place-items:center;font:700 22px/1.25 Grandstander,cursive;padding:20px}
+#frame img{width:100%;display:block;object-fit:cover}
+label.btn,#again{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:0;border-radius:24px;background:#8f1537;color:#fff}
+#file{position:absolute;opacity:0;width:1px;height:1px}#file:focus-visible+label{outline:3px solid #3b1420;outline-offset:3px}
+#next small{display:block;margin-top:14px;font-size:14px}
+#all{background:#24305e;padding:44px 0 56px;text-align:center}#all h2{font-size:30px;padding:0 20px}
+#row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 24px}
+#row img{flex:none;height:min(320px,56vw);border:6px solid #fff;scroll-snap-align:center}
+#again{background:#f3c56b;color:#3b1420}
+</style>
+<section id="end" hidden>
+ <article id="letter"><h2 id="lh" tabindex="-1" style="outline:0">Bunda,</h2>
+  <button id="voice"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#8f1537"/><path class="pla" d="M19 14L35 24 19 34Z" fill="#fff3e2"/><path class="pau" d="M16 15h6v18h-6zM26 15h6v18h-6z" fill="#fff3e2"/></svg><span><span id="vt"><b id="vl">Dengar suara Nara</b><span id="vs">0:43</span></span><span id="vb"><i></i></span></span></button>
+  <audio id="au" src="suara-nara.mp3" preload="auto"></audio>
+  <p>Waktu bikin ini Nara baru sadar, foto kita berdua yang Nara punya kebanyakan foto lama. Itu pun karena Bunda yang bagikan ke Nara di Google Photos. Nara memang bukan tipe yang suka foto-foto.</p>
+  <p>Tapi ada satu hal yang nggak pernah berubah dari dulu sampai sekarang: Bunda selalu minta dicium pakai hidung, di pipi.</p>
+  <p>Makasih sudah sayang sama Nara. Makasih sudah selalu dukung Nara, dan mau dengerin waktu Nara lagi sedih. Makasih juga untuk semua yang Bunda urus supaya Nara baik-baik saja di sekolah. Halaman ini pun bisa ada karena Bunda.</p>
+  <p class="big">Selamat Hari Ibu. Nara sayang Bunda.</p><p>Nara</p></article>
+ <div id="next"><h2>Foto berikutnya: kita yang sekarang</h2><p>Foto-foto baru kita adanya di HP Bunda. Pilih satu yang Bunda suka, taruh di sini.</p>
+  <div id="frame"><div>Tempat untuk foto kita yang baru</div></div>
+  <input type="file" id="file" accept="image/*"><label class="btn" for="file">Pilih foto</label>
+  <small>Foto ini cuma tersimpan di HP Bunda. Kirim ke Nara juga, ya.</small></div>
+ <div id="all"><h2>Semua foto</h2><div id="row" tabindex="0" aria-label="Semua foto"></div><button id="again">Cium dari awal lagi</button></div>
+</section>
+<script>
+{
+// d: tanggal, c: tulisan, bg: latar, hj/hd: jilbab, inn: dalaman, pat: motif, sh/ks: baju Nara, mg/kg: kacamata, k: ukuran Nara
+const L='#fff3e2',D='#2b1822';
+// alat gambar
+const C=(x,y,q,f,o=1)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f}" opacity="${o}"/>`,
+R=(x,y,w,h,f,q=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`,
+P=(d,f)=>`<path d="${d}" fill="${f}"/>`,
+Q=(d,c,w=4)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,
+W=(y,h,f)=>R(-900,y,2200,h,f),
+rep=(st,f,a=-840,b=1240)=>{let o='',n=0;for(let x=a;x<b;x+=st)o+=f(x,n++);return o},
+at=(x,y,g)=>`<g transform="translate(${x} ${y})">${g}</g>`,
+rnd=n=>{const v=Math.sin(n*127.1+3)*43758.5;return v-Math.floor(v)};
+const wheel=(c,cab,q=50)=>`<circle r="${q}" fill="none" stroke="${c}" stroke-width="5"/>`+Array.from({length:12},(_,n)=>{const t=n*Math.PI/6,X=Math.cos(t)*q,Y=Math.sin(t)*q;return Q(`M0 0L${X} ${Y}`,c,1)+C(X*1.1,Y*1.1,5,cab)}).join('')+Q(`M0 0L-26 130M0 0L26 130`,c,4);
+const lotus=P('M-62 62C-78 20-66-20-46-34-34-10-30 10-24 30-26-6-14-34-2-42 10-20 12 8 12 30 20 0 34-20 50-24 60 10 52 44 36 62Z','#fbf6ea')+P('M-24 30Q-22 50-14 62H-62C-50 54-34 44-24 30ZM12 30Q12 48 6 62H36C28 54 18 44 12 30Z','#d9d6cf');
+const lamp=(c,h)=>Q(`M0 0V${h}`,'#2b2020',3)+P(`M-26 ${h+22}Q-22 ${h} 0 ${h}T26 ${h+22}Z`,c)+C(0,h+24,7,'#fff2b8');
+const fern=(c,n)=>Array.from({length:7},(_,j)=>`<g transform="rotate(${-66+j*22})">${P('M0 0C-13-34-9-72 0-100 9-72 13-34 0 0Z',j%2?c:n)}</g>`).join('');
+const tulip=(c)=>Q('M0 0V40','#7fb35a',4)+P('M-10-12Q-12 6 0 6T10-12L5-6 0-15-5-6Z',c);
+const bird=(b,w,h,k)=>P('M-4 30L4 72 16 68 14 28Z',w)+P('M-16 4C-20 34-8 50 6 50 20 46 22 18 10-4Z',b)+P('M2 6C-4 24 4 42 16 40 22 24 14 8 2 6Z',w)+C(-3,-8,16,h)+P('M-17-14Q-30-10-22 6-17 0-12-2Z',k)+C(-7,-11,3,'#1b1416');
+const table=(c,e)=>W(244,60,c)+W(244,5,e);
+const gems=Array.from({length:13},(_,n)=>{const t=Math.PI*(1.13+n*.0617);return C(136+58*Math.cos(t),124+54*Math.sin(t),2.6,['#ffe9a6','#f28bb0','#8fe0c4','#fff'][n%4])}).join('');
+const cap=c=>P('M77 118C82 44 190 44 195 118 176 82 96 82 77 118Z',c);
+const brim=c=>cap('#b3b6c4')+Q('M82 100C96 64 176 64 190 100',c,2)+Q('M84 90C98 56 174 56 188 90',c,2);
+const fleck=(cs,n,a,b)=>Array.from({length:n},(_,j)=>{const X=rnd(j)*280-6,Y=rnd(j+500)*260+10;return `<ellipse cx="${X}" cy="${Y}" rx="${a}" ry="${b}" fill="${cs[j%cs.length]}" transform="rotate(${20+rnd(j+90)*50} ${X} ${Y})"/>`}).join('');
+const twill=c=>rep(13,x=>Q(`M${x} 290L${x+150} 0`,c,1.5),-160,300);
+const strip=(c,w,st)=>rep(st,y=>Q(`M-10 ${y}H200`,c,w),66,420);
+const lidahB=P('M126 175Q126 192 138 192T150 175Q138 181 126 175Z','#e4606f'),lidahN=P('M25 29Q24 42 32 42T40 29Z','#e4606f');
+const pohon=(cs,y,q)=>rep(q*.95,(x,n)=>C(x,y+rnd(n)*22,q*(.8+rnd(n+7)*.4),cs[n%cs.length]));
+const melati=[0,72,144,216,288].map(t=>`<ellipse cy="-11" rx="7" ry="11" fill="#fff8ea" transform="rotate(${t})"/>`).join('')+C(0,0,4,'#f3c56b');
+const singa=(w,cb)=>[-460,0,460,920].map(x=>at(x+266,64,wheel(w,cb,46))+at(x+356,104,lotus)).join('');
+const S=[
+{bg:'#8f1537',ink:L,hj:'#f3e6cf',hd:'#d9c6a4',sh:'#2f6fb0',k:.78,back:()=>rep(74,(x,n)=>at(x,[34,92,150][n%3],`<g transform="scale(${.7+rnd(n)*.5}) rotate(${n*31})">${melati}</g>`))},
+{d:'Waktu Nara masih bayi',c:'Bunda senyum. Nara bengong.',bg:'#a9b07a',ink:D,hj:'#b01a48',hd:'#8a1037',inn:'#5a5e66',cap:cap('#5a5e66')+gems,pat:twill('#c93a66'),sh:'#fff',ks:()=>fleck(['#8fcf52','#f59a3c','#4aa3d8'],34,9,6),k:.6,
+ back:()=>rep(330,x=>at(x+90,18,R(-22,-12,168,7,'#6d5a36',3)+R(0,0,124,140,'#f0efcf',4)+R(8,8,108,124,'#dfeec6')+R(58,0,8,140,'#f0efcf')+R(0,64,124,8,'#f0efcf')+P('M-14-6H26Q22 80-14 150Z','#fbf3dc')+P('M138-6H90Q94 80 138 150Z','#fbf3dc')),-840)+W(226,60,'#8c9460')},
+{d:'Masih bayi juga',c:'Bunda tetap senyum. Nara tetap bengong.',bg:'#f7b267',ink:D,hj:'#5570c4',hd:'#3f56a3',inn:'#1d1a22',cap:cap('#1d1a22')+gems,pat:twill('#6c86d6'),mg:'#a83246',sh:'#d5ecf7',ks:()=>R(44,40,62,400,'#fff')+fleck(['#f0c94a','#9cc7e8','#d9a06a'],24,5,5),k:.62,
+ back:()=>W(0,10,'#7a3d22')+rep(78,(x,n)=>at(x,10,Q('M0 0V14','#7a3d22',3)+R(-13,14,26,44+n%2*20,'#d43a34',5)+R(-13,14,26,7,'#a02424',3)))+rep(128,x=>at(x,150,R(0,0,76,10,'#a8622c',4)+R(6,0,8,130,'#a8622c')+R(62,0,8,130,'#a8622c')+R(0,28,76,8,'#c47a3c')+R(0,52,76,8,'#c47a3c')))},
+{d:'Agustus 2013',c:'Gantian, Nara yang nyuapin Bunda.',bg:'#a5daf0',ink:D,hj:'#b3b6c4',hd:'#9296a8',inn:'#9296a8',cap:brim('#8a8ea2'),mg:'#7a2f48',sh:'#a3a9b5',ks:()=>strip('#dd3a40',7,19),k:.68,
+ back:()=>[-900,-420,60,540,1020].map(x=>at(x,0,P('M150 260V44Q180 26 210 42T270 42 330 42 390 44V260Z','#4fc0ac')+[60,82,104,126,148,170].map(y=>R(150,y,240,9,'#d9f5ea')).join('')+R(390,96,180,170,'#f4f1e6')+[112,138,164].map(y=>[404,436,468,500,532].map(X=>R(X,y,20,14,'#6fc7b8')).join('')).join(''))).join('')+W(196,14,'#5da24f')+W(208,80,'#e6dfce')+rep(46,x=>Q(`M${x} 210Q${x+18} 130 ${x+38} 210`,'#ffffff',4))},
+{d:'Hari yang sama',c:'Dua-duanya melet.',bg:'#cfe58a',ink:D,hj:'#b3b6c4',hd:'#9296a8',inn:'#9296a8',cap:brim('#8a8ea2'),mg:'#7a2f48',bx:lidahB,kx:lidahN,sh:'#a3a9b5',ks:()=>strip('#dd3a40',7,19),k:.68,
+ kb:R(56,58,152,330,'#3b4252',30)+Q('M166 74q30 26 12 74','#f3b21e',12),
+ back:()=>pohon(['#8fc04a','#a8d25a','#7bb040'],70,54)+pohon(['#6ea33a','#85b748'],140,44)+W(206,80,'#aeb4b8')+rep(110,x=>R(x,238,56,6,'#fff'))},
+{d:'Singapura',c:'Digendong Bunda di Marina Bay.',bg:'#a9d6ea',ink:D,hj:'#f3ead8',hd:'#d6c8ac',inn:'#1d1a22',cap:cap('#1d1a22'),sh:'#23285e',k:.71,
+ back:()=>singa('#ffffff','#3f8a8e')+W(166,120,'#5da3a8')+rep(70,(x,n)=>Q(`M${x} ${186+n%3*22}q12-8 24 0t24 0`,'#8cc6c6',3))+W(158,9,'#e9e4d6')},
+{d:'Cium pipi',c:'Tapi mata Nara tetap ke kamera.',bg:'#34703a',ink:L,hj:'#f3ead8',hd:'#d6c8ac',inn:'#1d1a22',cap:cap('#1d1a22'),sh:'#23285e',ks:()=>`<g fill="none" stroke="#fff" stroke-width="5"><ellipse cx="70" cy="122" rx="38" ry="24"/><path d="M54 122H86M60 114v16M70 114v16M80 114v16"/></g>`,k:.72,
+ back:()=>pohon(['#4f9446','#3f833f','#66a84e'],44,46)+pohon(['#2b6033','#367640'],130,40)+rep(34,(x,n)=>at(x,176+n%2*16,tulip(['#f05a92','#ff9ab8','#ffd35c'][n%3])))+W(146,9,'#c9854a')+rep(86,x=>R(x,150,7,120,'#7c4a28'))},
+{d:'November 2014',c:'Cium pipi lagi, kali ini di mobil.',bg:'#e0cdb4',ink:D,hj:'#6a62b8',hd:'#4e4796',inn:'#4e4796',pat:rep(20,(x,n)=>Q(`M${x} 290q-16-60 4-120t2-170`,['#e58ab5','#f6e3ee','#3f4fae','#c95f9c'][n%4],7),-20,300),sh:'#d9f0f2',k:.76,
+ back:()=>[-820,-410,0,410,820].map(x=>at(x+222,16,R(0,0,186,116,'#3a332f',22)+R(9,9,168,98,'#bfe3ee',15)+P('M9 92C30 60 50 84 70 62S120 50 140 72 170 70 177 60V94Q177 107 162 107H24Q9 107 9 92Z','#74ab58')+Q('M18 108V70M44 108V70M70 108V70M96 108V70M122 108V70M148 108V70','#f7f4ea',4))).join('')+W(150,8,'#b59c7c')+rep(205,x=>R(x+10,176,150,130,'#c8b090',26))},
+{d:'Mei 2015',c:'Bunda senyum, Nara serius banget.',bg:'#43302c',ink:L,hj:'#8c684e',hd:'#6b4d39',inn:'#6b4d39',pat:fleck(['#f3e7d2','#3c2a20','#d3b892'],150,3,9),sh:'#d8264a',k:.78,
+ back:()=>rep(200,(x,n)=>R(x+36,24,124,150,'#1c1d33',4)+[0,1,2,3,4,5,6].map(j=>C(x+48+rnd(n*9+j)*100,100+rnd(n*9+j+40)*64,2.6,['#ffd97a','#fff','#ff9d6b'][j%3])).join(''))+rep(200,x=>at(x+98,26,P('M-26 22L-74 190H74L26 22Z','#ffcf6b22')+lamp('#c9d2cf',0))),front:()=>table('#eebb5c','#ffdc8f')},
+{d:'Juni 2017',c:'Masih sama: cium pipi Bunda.',bg:'#4d3823',ink:L,hj:'#cf942e',hd:'#a87222',inn:'#f0dcc4',cap:cap('#f0dcc4'),mg:'#1d1a22',sh:'#c9cbd8',ks:()=>[92,106,120].map(y=>Q(`M22 ${y}q10-8 20 0t20 0 20 0 20 0`,'#2fae5c',4)).join(''),k:.82,
+ back:()=>[0,1,2,3,4].map(w=>rep(74,(x,n)=>{const X=x+w%2*36,Y=6+w*50,a=rnd(n+w*50)*9;return P(`M${X+4} ${Y+8+a}Q${X+30} ${Y-5} ${X+62-a} ${Y+3}Q${X+74} ${Y+20} ${X+64} ${Y+40}Q${X+36} ${Y+49} ${X+8+a} ${Y+42}Q${X-3} ${Y+26} ${X+4} ${Y+8+a}Z`,['#8c6a3c','#a37f49','#775731','#94733f'][Math.floor(rnd(n*3+w)*4)])})).join('')+[-460,0,460].map(x=>at(x+250,30,`<ellipse cx="0" cy="18" rx="12" ry="19" fill="#211a18"/>`+R(-3.5,30,7,90,'#211a18',3)+at(100,0,R(-3.5,30,7,90,'#211a18',3)+Q('M-9 0V24Q-9 34 0 34T9 24V0M0 0V30','#211a18',5)))).join(''),front:()=>table('#8d959c','#b3babf')+at(208,206,Q('M4 14Q-16 12-14 28T6 40','#fff',7)+P('M0 0H48L44 50Q42 58 34 58H14Q6 58 4 50Z','#fff')+P('M34 0H48L44 50Q42 58 34 58H28Z','#dfe3e6')+`<ellipse cx="24" cy="1" rx="24" ry="5" fill="#6b4024"/>`)},
+{d:'Agustus 2017',c:'Kepala nempel kepala.',bg:'#f5d596',ink:D,hj:'#555666',hd:'#3d3e4c',inn:'#3d3e4c',mg:'#1d1a22',sh:'#b9bcc4',ks:()=>[104,114,124,134].map(y=>Q(`M20 ${y}q24-10 46 0t44 0`,'#fff',4)).join(''),k:.84,
+ back:()=>W(0,8,'#8a4f34')+rep(96,(x,n)=>at(x,4,lamp('#e08a2e',10+n%2*22)))+rep(230,x=>at(x+92,176,[-60,-34,-10,14,38,62].map((t,j)=>`<g transform="rotate(${t})">${P('M0 0C-15-28-12-62 0-88 12-62 15-28 0 0Z',j%2?'#4f9a43':'#6fb653')}</g>`).join('')))+W(172,110,'#8a4f34')+rep(13,x=>R(x,172,5,110,'#a5674a')),front:()=>table('#f0c98a','#ffe3b0')},
+{d:'Bahu Bunda',c:'Tempat paling enak buat merem.',bg:'#cfeac0',ink:D,hj:'#2f3260',hd:'#1f2146',inn:'#17171f',sh:'#17171c',ks:()=>R(60,112,52,8,'#e8b64a',2),bobo:1,kx:'<g fill="none" stroke="#2b1822" stroke-width="4" stroke-linejoin="round"><path d="M-6-62h12l-12 14h12M-30-88h16l-16 18h16"/></g>',k:.86,
+ back:()=>rep(9,(x,n)=>Q(`M${x} 124Q${x+rnd(n)*8-4} 80 ${x+rnd(n+30)*44-22} ${26+rnd(n+60)*46}`,['#4d9c3c','#6cbc4e','#3a8233','#86cf60'][n%4],5))+W(112,180,'#8a7468')+W(112,9,'#a68f82')+rep(210,x=>Q(`M${x} 122V280`,'#735f55',4)),front:()=>table('#b9682f','#dd9150')},
+{d:'Singapura lagi',c:'Sudah sebesar ini, masih digendong.',bg:'#2b2a55',ink:L,hj:'#d6cad2',hd:'#b3a4af',inn:'#8f808c',pat:rep(26,(x,n)=>Q(`M${x} 290Q${x+40} 200 ${x-6} 120T${x+20}-10`,n%4==3?'#4a4350':'#f7f2f5',n%4==3?3:5),-30,300),bx:lidahB,sh:'#a9c6c4',kg:1,k:.88,
+ back:()=>[-460,0,460,920].map(x=>at(x+282,72,wheel('#a9b8ff','#5fd4ff',54))).join('')+rep(150,(x,n)=>at(x-30+n%2*20,196,R(-4,-60,8,70,'#4a3626')+C(0,-86,34,'#2e5a3a')+C(-22,-64,24,'#3b6d40')+C(22,-62,26,n%3?'#28503a':'#d98f4e')))+W(186,110,'#4c8a3c')+rep(9,(x,n)=>Q(`M${x} 192l${n%2?4:-4}-13`,'#69a84a',3))+rep(150,x=>C(x+46,182,16,'#fff2b8',.25)+C(x+46,182,6,'#fff2b8'))},
+{d:'Bareng burung',c:'Bunda santai. Nara takut.',bg:'#1f5238',ink:L,hj:'#b795a4',hd:'#93717f',inn:'#7b5d6a',pat:fleck(['#6f7c98','#d9bcc8','#c9a24f'],26,15,8),mg:'#1d1a22',mask:1,sh:'#1b2030',kg:1,km:'M23 31q5-7 9 0t9 0',kx:P('M66-34Q56-18 66-15T66-34Z','#9fe3ff')+at(124,16,`<g transform="scale(1.1)">${bird('#4fd05e','#d23a3a','#6be077','#ff9330')}</g>`),k:.9,x:238,
+ back:()=>rep(104,(x,n)=>at(x,150,fern('#3f8f47','#2f7a40')))+rep(120,(x,n)=>at(x+40,226,fern(n%3?'#5cab4c':'#a8c24a',n%3?'#46943f':'#8aa83c')))+W(222,70,'#39655c')+rep(68,(x,n)=>`<ellipse cx="${x}" cy="${240+n%2*12}" rx="${36+rnd(n)*14}" ry="24" fill="${['#9a8f80','#b3a897','#847a6d'][n%3]}"/>`),front:()=>at(36,162,`<g transform="scale(-1.1 1.1)">${bird('#cf2130','#4534a8','#e02a35','#2b2328')}</g>`)}];
+const N=S.length-1,$=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let REST=272;const HIT=190;let i=0,x=REST,k=S[0].k,busy=false,ended=false,drag=null,ac;
+const put=()=>$('kid').setAttribute('transform',`translate(${x} 150) scale(${k})`);
+function glide(to,ms,tk=k){return new Promise(r=>{const a=x,b=k,t0=performance.now();if(calm)ms=0;
+ const f=t=>{const p=ms?Math.min(1,Math.max(0,(t-t0)/ms)):1,e=1-(1-p)**3;x=a+(to-a)*e;k=b+(tk-b)*e;put();p<1?requestAnimationFrame(f):r()};f(t0)})}
+function show(n){i=n;const s=S[n],r=document.documentElement.style;
+ for(const[a,b]of[['bg','bg'],['ink','ink'],['hj','hj'],['hd','hd'],['sh','sh']])r.setProperty('--'+a,s[b]);
+ $('mg').style.display=s.mg?'':'none';if(s.mg)$('mg').setAttribute('stroke',s.mg);
+ REST=s.x||272;$('inn').setAttribute('fill',s.inn||'#3a2a33');
+ const g=$('back0').cloneNode(false);g.innerHTML=s.back();$('back0').replaceWith(g);
+ $('pat').innerHTML=s.pat||'';$('cap').innerHTML=s.cap||'';$('ks').innerHTML=s.ks?s.ks():'';$('kb').innerHTML=s.kb||'';$('kx').innerHTML=s.kx||'';$('front').innerHTML=s.front?s.front():'';
+ $('bx').innerHTML=(s.bx||'')+(s.mask?Q('M86 138L104 150M190 138L168 150','#e4ede2',3)+P('M102 148Q136 132 170 148L164 178Q136 204 108 178Z','#9fb8a0')+Q('M104 164Q136 156 168 164','#839d86',3):'');
+ $('bm').style.display=s.mask?'none':'';$('km').setAttribute('d',s.km||'M24 26q8 7 17 1');$('kid').classList.toggle('bobo',!!s.bobo);$('kg').style.display=s.kg?'':'none';
+ $('cover').hidden=n>0;$('shot').hidden=$('words').hidden=$('back').hidden=n===0;
+ $('scene').classList.toggle('nudge',n===0);
+ $('count').textContent=n?`${n} dari ${N}`:'Selamat Hari Ibu';
+ $('hint').textContent=n===0?'Geser hidung Nara ke pipi Bunda':n===N?'Satu ciuman lagi untuk buka surat':'Cium lagi';
+ if(n){const m=new Image();m.src=`img/${n}.jpg`;m.alt=s.c;$('shot').replaceChildren(m);$('date').textContent=s.d;$('txt').textContent=s.c}
+ if(n<N)new Image().src=`img/${n+1}.jpg`}
+let mute=false,out;try{mute=localStorage.getItem('suara')==='mati'}catch{}
+function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=mute?0:1;out.connect(ac.destination)}if(ac.state!=='running')ac.resume();return ac}
+// nada: t mulai, f0 ke f1, d lama, v keras
+function tone(A,O,t,f0,f1,d,v,ty='sine'){const o=A.createOscillator(),g=A.createGain();g.gain.value=0;o.type=ty;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+Math.min(d,.25));g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(O);o.start(t);o.stop(t+d+.05)}
+function hiss(A,O,t,d,ty,f,v,up=.3){const n=A.createBufferSource(),b=A.createBuffer(1,A.sampleRate*d,A.sampleRate),q=b.getChannelData(0);for(let j=0;j<q.length;j++)q[j]=Math.random()*2-1;n.buffer=b;const F=A.createBiquadFilter(),g=A.createGain();g.gain.value=0;F.type=ty;F.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*up);g.gain.linearRampToValueAtTime(0,t+d);n.connect(F).connect(g).connect(O);n.start(t)}
+const ting=(A,O,t,f=2100)=>{tone(A,O,t,f,f,.5,.05);tone(A,O,t,f*1.52,f*1.52,.35,.03)};
+const FX=[null,
+(A,O,t)=>[0,.13,.26,.45,.58].forEach(z=>hiss(A,O,t+z,.09,'highpass',5000,.12,.2)),            // mainan bayi
+(A,O,t)=>[0,.13,.26,.45,.58].forEach(z=>hiss(A,O,t+z,.09,'highpass',4200,.12,.2)),
+(A,O,t)=>hiss(A,O,t,2.2,'bandpass',1500,.16,.2),                                               // air mancur
+(A,O,t)=>[0,.09,.18,.42,.51,.6].forEach(z=>ting(A,O,t+z,2400)),                                // bel sepeda
+(A,O,t)=>{hiss(A,O,t,1.7,'lowpass',700,.24,.5);hiss(A,O,t+1.2,1.6,'lowpass',600,.18,.5)},      // ombak
+(A,O,t)=>[0,.16,.32,.8,.95].forEach((z,j)=>tone(A,O,t+z,2600+j*120,3500,.13,.06)),             // burung kecil
+(A,O,t)=>[0,.24].forEach(z=>{tone(A,O,t+z,440,440,.17,.035,'square');tone(A,O,t+z,554,554,.17,.03,'square')}), // klakson
+(A,O,t)=>{ting(A,O,t,1900);ting(A,O,t+.22,2250)},                                              // gelas
+(A,O,t)=>{ting(A,O,t,1250);ting(A,O,t+.3,1400)},                                               // cangkir
+(A,O,t)=>[0,.14,.38].forEach((z,j)=>ting(A,O,t+z,2700+j*260)),                                 // sendok
+(A,O,t)=>{hiss(A,O,t,1,'lowpass',420,.4,.8);hiss(A,O,t+1.15,1.1,'bandpass',900,.1,.2)},         // tidur
+(A,O,t)=>[0,.07,.14,.6,.67,.74,1.2,1.27,1.34].forEach(z=>tone(A,O,t+z,4300,4300,.06,.03)),      // jangkrik
+(A,O,t)=>[0,.3].forEach(z=>{tone(A,O,t+z,1500,820,.24,.05,'sawtooth');tone(A,O,t+z,1120,700,.24,.03,'square')})]; // nuri
+const kissSound=(A,O,t,n)=>{const f=262*2**([0,2,4,7,9,12,9,7,4,7,9,12,14,16][n]/12);tone(A,O,t,f*.8,f,.7,.16);tone(A,O,t,f*1.6,f*2,.7,.05);tone(A,O,t,700,1500,.09,.05)};
+const play=(fn,n)=>{try{fn?.(audio(),out,ac.currentTime+.01,n)}catch{}};
+const chord=(A,O,t)=>[262,330,392,523,659].forEach((f,j)=>tone(A,O,t+j*.13,f,f,1.6,.1));
+function setSnd(){$('snd').classList.toggle('off',mute);$('snd').setAttribute('aria-label',mute?'Nyalakan suara':'Matikan suara');if(out)out.gain.value=mute?0:1}
+setSnd();$('snd').onclick=()=>{mute=!mute;setSnd();try{localStorage.setItem('suara',mute?'mati':'nyala')}catch{}};
+for(const e of['pointerup','click'])addEventListener(e,()=>{try{audio()}catch{}});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function kiss(){if(busy)return;busy=true;$('scene').classList.remove('nudge');
+ await glide(HIT,170);$('scene').classList.add('kiss');play(kissSound,i);await wait(620);
+ if(i===N){$('scene').classList.remove('kiss');await glide(REST,200);busy=false;play(chord);return finish()}
+ show(i+1);play(FX[i]);await wait(250);$('scene').classList.remove('kiss');await glide(REST,350,S[i].k);busy=false}
+function finish(){ended=true;$('end').hidden=false;$('end').scrollIntoView({behavior:calm?'auto':'smooth'});$('lh').focus({preventScroll:true})}
+async function jump(n){if(busy)return;show(n);k=S[n].k;x=REST;put()}
+const sc=$('scene');
+sc.addEventListener('pointerdown',e=>{if(busy)return;try{sc.setPointerCapture(e.pointerId)}catch{}sc.classList.remove('nudge');drag={px:e.clientX,x}});
+sc.addEventListener('pointermove',e=>{if(!drag||busy)return;const z=Math.min(sc.clientWidth/400,sc.clientHeight/270);x=Math.max(HIT,Math.min(330,drag.x+(e.clientX-drag.px)/z));put();if(x<=HIT+4){drag=null;kiss()}});
+sc.addEventListener('pointerup',e=>{if(!drag)return;const m=e.clientX-drag.px;drag=null;m<8?kiss():glide(REST,200)});
+sc.addEventListener('pointercancel',()=>{if(drag){drag=null;glide(REST,200)}});
+sc.addEventListener('click',e=>{if(e.detail===0)kiss()});
+$('back').onclick=()=>jump(i-1);$('skip').onclick=finish;
+// suara Nara membaca surat; T = detik mulai tiap paragraf
+const au=$('au'),T=[0,14.5,22.5,38],ps=[...document.querySelectorAll('#letter p')];
+const mm=v=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0');
+function voice(){const on=!au.paused,d=au.duration||43.1,t=au.currentTime;$('voice').classList.toggle('on',on);$('letter').classList.toggle('read',on);
+ $('vl').textContent=on?'Jeda':t>0&&!au.ended?'Lanjutkan':au.ended?'Dengar lagi':'Dengar suara Nara';$('vs').textContent=mm(au.ended?d:d-t);$('vb').firstChild.style.width=t/d*100+'%';
+ const n=T.filter(v=>v<=t).length-1;ps.forEach((e,j)=>e.classList.toggle('now',j===n||n===3&&j>3))}
+for(const e of['play','pause','timeupdate','ended'])au.addEventListener(e,voice);
+$('voice').onclick=()=>{au.paused?au.play().catch(()=>{$('vl').textContent='Belum bisa diputar, coba tekan lagi'}):au.pause()};
+$('again').onclick=()=>{au.pause();au.currentTime=0;jump(0);scrollTo({top:0,behavior:calm?'auto':'smooth'})};
+$('row').innerHTML=S.slice(1).map((s,n)=>`<img loading="lazy" src="img/${n+1}.jpg" alt="${s.c}">`).join('');
+const place=u=>{const m=new Image();m.src=u;m.alt='Foto kita yang baru';$('frame').replaceChildren(m)};
+try{const u=localStorage.getItem('foto-baru');if(u)place(u)}catch{}
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),m=new Image();
+ m.onload=()=>{const z=Math.min(1,1000/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=m.width*z;c.height=m.height*z;c.getContext('2d').drawImage(m,0,0,c.width,c.height);const j=c.toDataURL('image/jpeg',.82);place(j);URL.revokeObjectURL(u);try{localStorage.setItem('foto-baru',j)}catch{}};
+ m.onerror=()=>{$('frame').innerHTML='<div>Foto ini belum bisa dibuka. Coba pilih yang lain, ya.</div>'};m.src=u};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({i,ended}));
+const start=d=>{jump(d?.i|0);if(d?.ended){ended=true;$('end').hidden=false}};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
