@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noimageindex">
 <title>Cium pakai hidung</title>
-<meta name="claude:search" content="An interactive Hari Ibu (Mother's Day) gift page in Indonesian. Slide or tap a cartoon child's nose onto a mother's cheek; each nose kiss opens the next family photo while the child grows and the scenery, clothes and little sounds change to match the photo. It ends with a thank-you letter with a voice recording to play, and an empty frame for a new photo.">
+<meta name="claude:search" content="An interactive Hari Ibu (Mother's Day) gift page in Indonesian. Slide or tap a cartoon child's nose onto a mother's cheek; each nose kiss opens the next family photo while the child grows and the scenery, clothes and little sounds change to match the photo. It ends with a thank-you letter with a voice recording to play, a crayon-style video of the photos, and an empty frame for a new photo.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700&family=Nunito:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light;--bg:#8f1537;--ink:#fff3e2;--hj:#f3e6cf;--hd:#d9c6a4;--sh:#2f6fb0}
@@ -88,6 +88,10 @@ button,label.btn{font:700 16px Nunito,system-ui,sans-serif;color:inherit;cursor:
 #voice>span{flex:1}#vt{display:flex;justify-content:space-between;gap:10px;font-size:17px}
 #vb{display:block;height:6px;margin-top:6px;border-radius:3px;background:#3b142033;overflow:hidden}#vb i{display:block;height:100%;width:0;background:#8f1537}
 #letter p{transition:opacity .4s}#letter.read p:not(.now){opacity:.5}
+#film{background:#f3e6cf;color:#3b1420;padding:52px 20px;text-align:center}
+#film h2{font-size:36px}#film p{margin:12px auto 24px;max-width:460px}
+#film video{display:block;width:min(100%,380px);aspect-ratio:9/16;margin:0 auto;border:8px solid #fff;border-radius:6px;background:#ece5d6;box-shadow:0 6px 0 #0002}
+#film a{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 24px;border-radius:24px;background:#8f1537;color:#fff;font-weight:700;text-decoration:none}
 #next{background:#f3c56b;color:#3b1420;padding:52px 20px;text-align:center}
 #next h2{font-size:36px}#next p{max-width:460px;margin:12px auto 24px}
 #frame{width:min(100%,360px);min-height:300px;margin:0 auto 20px;background:#fff;padding:12px 12px 44px;transform:rotate(-2deg);box-shadow:0 6px 0 #0002;display:flex}
@@ -109,6 +113,9 @@ label.btn,#again{display:inline-flex;align-items:center;min-height:48px;padding:
   <p>Tapi ada satu hal yang nggak pernah berubah dari dulu sampai sekarang: Bunda selalu minta dicium pakai hidung, di pipi.</p>
   <p>Makasih sudah sayang sama Nara. Makasih sudah selalu dukung Nara, dan mau dengerin waktu Nara lagi sedih. Makasih juga untuk semua yang Bunda urus supaya Nara baik-baik saja di sekolah. Halaman ini pun bisa ada karena Bunda.</p>
   <p class="big">Selamat Hari Ibu. Nara sayang Bunda.</p><p>Nara</p></article>
+ <div id="film"><h2>Versi videonya</h2><p>Surat yang sama, jadi film krayon. Nyalakan suaranya, ya.</p>
+  <video id="mv" controls playsinline preload="metadata" poster="video-bunda.jpg" src="video-bunda.mp4"></video>
+  <a id="save" href="video-bunda.mp4" download="Cium pakai hidung.mp4" hidden>Simpan video</a></div>
  <div id="next"><h2>Foto berikutnya: kita yang sekarang</h2><p>Foto-foto baru kita adanya di HP Bunda. Pilih satu yang Bunda suka, taruh di sini.</p>
   <div id="frame"><div>Tempat untuk foto kita yang baru</div></div>
   <input type="file" id="file" accept="image/*"><label class="btn" for="file">Pilih foto</label>
@@ -241,7 +248,10 @@ function voice(){const on=!au.paused,d=au.duration||43.1,t=au.currentTime;$('voi
  const n=T.filter(v=>v<=t).length-1;ps.forEach((e,j)=>e.classList.toggle('now',j===n||n===3&&j>3))}
 for(const e of['play','pause','timeupdate','ended'])au.addEventListener(e,voice);
 $('voice').onclick=()=>{au.paused?au.play().catch(()=>{$('vl').textContent='Belum bisa diputar, coba tekan lagi'}):au.pause()};
-$('again').onclick=()=>{au.pause();au.currentTime=0;jump(0);scrollTo({top:0,behavior:calm?'auto':'smooth'})};
+// surat dan video tidak bunyi bersamaan
+const mv=$('mv');mv.addEventListener('play',()=>au.pause());au.addEventListener('play',()=>mv.pause());
+$('save').hidden=!location.hostname.endsWith('github.io');
+$('again').onclick=()=>{mv.pause();au.pause();au.currentTime=0;jump(0);scrollTo({top:0,behavior:calm?'auto':'smooth'})};
 $('row').innerHTML=S.slice(1).map((s,n)=>`<img loading="lazy" src="img/${n+1}.jpg" alt="${s.c}">`).join('');
 const place=u=>{const m=new Image();m.src=u;m.alt='Foto kita yang baru';$('frame').replaceChildren(m)};
 try{const u=localStorage.getItem('foto-baru');if(u)place(u)}catch{}
@@ -251,5 +261,6 @@ $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.create
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({i,ended}));
 const start=d=>{jump(d?.i|0);if(d?.ended){ended=true;$('end').hidden=false}};
 hot?.ready?hot.ready(start):start(hot?.data);
+if(location.hash==='#video'){ended=true;$('end').hidden=false;$('film').scrollIntoView()}
 }
 </script></body></html>
